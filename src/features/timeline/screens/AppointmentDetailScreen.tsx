@@ -1,12 +1,13 @@
 import React from 'react';
 import {
+  Text,
   ScrollView,
   StyleSheet,
   SafeAreaView,
   StatusBar,
 } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { Colors, Spacing } from '../../../shared/theme';
+import { Colors, Typography, Spacing } from '../../../shared/theme';
 import { DetailRow } from '../../../shared/components/DetailRow';
 import { SectionCard } from '../../../shared/components/SectionCard';
 import { DetailScreenHeader } from '../../../shared/components/DetailScreenHeader';
@@ -73,7 +74,7 @@ export function AppointmentDetailScreen({ route, navigation }: Props) {
         {/* Summary */}
         {event.summary ? (
           <SectionCard title="Notes" emoji="📝">
-            <Text style={styles.summaryText}>{event.summary}</Text>
+            <Text style={styles.summaryText}>{event?.summary}</Text>
           </SectionCard>
         ) : null}
 
@@ -90,4 +91,5 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Colors.background },
   scroll: { flex: 1 },
   scrollContent: { padding: Spacing.base, gap: Spacing.md },
+  summaryText: { ...Typography.bodyMD, color: Colors.gray700, lineHeight: 24 },
 });
